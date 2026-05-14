@@ -214,6 +214,10 @@ h3 {
     text-decoration: underline;
 }
 
+#home-button:hover{
+    text-decoration: underline;
+}
+
 /*  =================
     RESPONSIVE ON MOBILE
     ================= */
