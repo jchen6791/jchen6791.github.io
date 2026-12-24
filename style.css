@@ -102,6 +102,50 @@ header img {
     margin-bottom: 1em;
 }
 
+.carousel-container {
+    position: relative;
+    width: 100%;
+    height: auto;
+}
+
+.carousel-slide {
+    display: none;
+}
+
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 1em;
+    font-size: 1.5rem;
+    cursor: pointer;
+    border-radius: 0.5em;
+    z-index: 10;
+    transition: background 0.3s ease;
+}
+
+.carousel-arrow:hover {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.carousel-arrow.prev {
+    left: 10px;
+}
+
+.carousel-arrow.next {
+    right: 10px;
+}
+
+@media(max-width: 640px){
+    .carousel-arrow {
+        padding: 0.5em;
+        font-size: 1.2rem;
+    }
+}
+
 h1 {
     font-size: 2.5rem;
 }
@@ -246,7 +290,6 @@ h3 {
     }
     .cta-button {
         margin-top: .5em;
-        width: 100%;
     }
 
     .grid-container {

@@ -25,42 +25,46 @@
     </header>
 
     <section id="blog-posts">
-        <div class="flex-container">
-            <div class="text-container">
-                <a href="calling-100-atl.html">
-                    <h2>Calling 100 - Atlanta</h2>
-                </a>
-                <p> &emsp; Going into the landmark 100th Calling in my home city, knowing that it was likely my final competitive event playing Oscilio before he LL'd, was certainly a special feeling.</p>
+        <div class="carousel-container">
+            <div class="carousel-slide" data-index="2">
+                <div class="flex-container">
+                    <div class="text-container">
+                        <a href="calling-100-atl.html">
+                            <h2>Calling 100 - Atlanta</h2>
+                        </a>
+                        <p> &emsp; Going into the landmark 100th Calling in my home city, knowing that it was my final competitive event playing Oscilio before he LL'd, was certainly a special feeling.</p>
+                    </div>
+                    <img src="images/Calling Atlanta 2026/Calling Atlanta.png">
+                    <a href="calling-100-atl.html" class="cta-button read-more">Read more</a>
+                </div>
             </div>
-            <img src="images/Calling Atlanta 2026/Calling Atlanta.png">
-            <a href="calling-100-atl.html" class="cta-button read-more">Read more</a>
-        </div>
-    </section>
-    
-    <section id="blog-posts">
-        <div class="flex-container">
-            <div class="text-container">
-                <a href="calling-minneapolis-2026.html">
-                    <h2>Calling Minneapolis 2026 (Omens Limited) </h2>
-                </a>
-                <p> &emsp; The FaB players in the area already know this, but for those outside of the region, most of our RTNs for this year were snowed out. For this reason, I actually was not qualified for Nationals this year, missing out on what would have been my fifth Nationals in a row.</p>
-                <p> &emsp; I debated spending my PTI to attend Nats, but ultimately decided it would be better to save for a Tier 4 event. No matter, it is nice to ignore trying to solve a brand new CC format and hunker down practicing only Omens limited for the Calling.</p>
+            <div class="carousel-slide" data-index="1">
+                <div class="flex-container">
+                    <div class="text-container">
+                        <a href="calling-minneapolis-2026.html">
+                            <h2>Calling Minneapolis 2026 (Omens Limited)</h2>
+                        </a>
+                        <p> &emsp; The FaB players in the area already know this, but for those outside of the region, most of our RTNs for this year were snowed out. For this reason, I actually was not qualified for Nationals this year, missing out on what would have been my fifth Nationals in a row.
+                        <br> &emsp; I debated spending my PTI to attend Nats, but ultimately decided it would be better to save for a Tier 4 event. No matter, it is nice to ignore trying to solve a brand new CC format and hunker down practicing only Omens limited for the Calling.</p>
+                    </div>
+                    <img src="images/Calling Minneapolis 2026/nats2026.jpg">
+                    <a href="calling-minneapolis-2026.html" class="cta-button read-more">Read more</a>
+                </div>
             </div>
-            <img src="images/Calling Minneapolis 2026/nats2026.jpg">
-            <a href="calling-minneapolis-2026.html" class="cta-button read-more">Read more</a>
-        </div>
-    </section>
-
-    <section id="blog-posts">
-        <div class="flex-container">
-            <div class="text-container">
-                <a href="yokohama.html">
-                    <h2>PT Yokohama Recap + Volzar Sunset Ramblings</h2>
-                </a>
-                <p> &emsp; Been back from Japan for about a week now, and after reflecting for a bit finally decided to write out my thoughts. It’s going to be an interesting time in my Flesh and Blood career, given my history with Oscilio. I’ve been playing him competitively since Consign was printed in High Seas, and have cashed my last five Tier 3+ events with him. (Calling KC, Worlds Philly, Calling Columbus, Calling Memphis, and PT Yokohama.) Needless to say, I’ve grown quite attached, but with OG Volzar leaving, it’s time to move on to something else. I’m looking forward to Omens and competitive draft for sure, but I’m going to miss this deck a lot as well. Anyways, more thoughts after the tournament recap.</p>
+            <div class="carousel-slide" data-index="0">
+                <div class="flex-container">
+                    <div class="text-container">
+                        <a href="yokohama.html">
+                            <h2>PT Yokohama Recap + Volzar Sunset Ramblings</h2>
+                        </a>
+                        <p> &emsp; Been back from Japan for about a week now, and after reflecting for a bit finally decided to write out my thoughts. It's going to be an interesting time in my Flesh and Blood career, given my history with Oscilio. I've been playing him competitively since Consign was printed in High Seas, and have cashed my last five Tier 3+ events with him. I've grown quite attached, but with OG Volzar leaving, it's time to move on to something else. I'm looking forward to Omens and competitive draft for sure, but I'm going to miss this deck a lot as well.</p>
+                    </div>
+                    <img src="images/Yokohama_cover.png">
+                    <a href="yokohama.html" class="cta-button read-more">Read more</a>
+                </div>
             </div>
-            <img src="images/Yokohama_cover.png">
-            <a href="yokohama.html" class="cta-button read-more">Read more</a>
+            <button class="carousel-arrow prev" id="prevBtn">&#10094;</button>
+            <button class="carousel-arrow next" id="nextBtn">&#10095;</button>
         </div>
     </section>
 
@@ -108,5 +112,59 @@
         </div>
     </section>
 
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.carousel-slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            let currentSlide = 0;
+            let idleTimer;
+
+            const showSlide = (index) => {
+                slides.forEach((slide, i) => {
+                    slide.style.display = (i === index) ? 'block' : 'none';
+                });
+                currentSlide = index;
+            };
+
+            const nextSlide = () => {
+                let next = (currentSlide + 1) % slides.length;
+                showSlide(next);
+                resetIdleTimer();
+            };
+
+            const prevSlide = () => {
+                let prev = (currentSlide - 1 + slides.length) % slides.length;
+                showSlide(prev);
+                resetIdleTimer();
+            };
+
+            const resetIdleTimer = () => {
+                clearTimeout(idleTimer);
+                idleTimer = setTimeout(nextSlide, 30000);
+            };
+
+            // Initial display
+            showSlide(0);
+
+            // Event Listeners
+            prevBtn.addEventListener('click', () => {
+                prevSlide();
+            });
+
+            nextBtn.addEventListener('click', () => {
+                nextSlide();
+            });
+
+            // Reset timer on any user interaction
+            window.addEventListener('mousemove', resetIdleTimer);
+            window.addEventListener('keydown', resetIdleTimer);
+            window.addEventListener('click', resetIdleTimer);
+            window.addEventListener('scroll', resetIdleTimer);
+
+            // Initial timer start
+            resetIdleTimer();
+        });
+    </script>
 </body>
 </html>
